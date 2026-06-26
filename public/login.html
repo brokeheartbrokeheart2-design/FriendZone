@@ -1,0 +1,37 @@
+<!DOCTYPE html><html>
+<head>
+<title>FriendZone Login</title>
+</head>
+<body><h1>🔐 FriendZone Login</h1><input id="username" placeholder="Username">
+<br><br><input id="password" type="password" placeholder="Password">
+<br><br><button onclick="login()">Login</button>
+
+<p id="result"></p><script>
+async function login() {
+
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    const response = await fetch("/login", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            username,
+            password
+        })
+    });
+
+    const data = await response.json();
+
+    document.getElementById("result").innerText = data.message;
+
+    if (data.success) {
+        localStorage.setItem("username", username);
+localStorage.setItem("role", data.role);
+        window.location.href = "/chat.html";
+    }
+}
+</script></body>
+</html>

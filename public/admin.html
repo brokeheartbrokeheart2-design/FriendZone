@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>FriendZone Admin Panel</title>
+<style>
+body{
+background:#111;
+color:white;
+font-family:Arial;
+text-align:center;
+}
+button{
+padding:10px;
+margin:10px;
+font-size:18px;
+cursor:pointer;
+}
+textarea{
+width:90%;
+height:100px;
+font-size:16px;
+}
+</style>
+</head>
+<body>
+
+<h1>👑 FriendZone Admin Panel</h1>
+
+<h2>📢 Send Announcement</h2>
+
+<textarea id="announcement" placeholder="Write announcement..."></textarea>
+<br>
+
+<button onclick="sendAnnouncement()">
+📢 Send Announcement
+</button>
+
+<hr>
+
+<button onclick="clearChat()">
+🧹 Clear Chat
+</button>
+
+<br><br>
+
+<button onclick="window.location.href='chat.html'">
+⬅ Back to Chat
+</button>
+
+<script>
+function sendAnnouncement(){
+
+let msg=document.getElementById("announcement").value;
+
+alert("Announcement: "+msg);
+
+}
+
+function clearChat(){
+
+if(confirm("Clear chat?")){
+
+alert("Chat cleared!");
+
+}
+
+}
+</script>
+
+</body>
+</html>

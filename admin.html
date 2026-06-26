@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Admin Panel</title>
+
+<style>
+body{
+background:#111827;
+color:white;
+font-family:Arial;
+text-align:center;
+}
+
+.box{
+width:90%;
+max-width:600px;
+margin:auto;
+background:#1f2937;
+padding:20px;
+border-radius:10px;
+margin-top:20px;
+}
+
+button{
+background:#2563eb;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:8px;
+margin:5px;
+cursor:pointer;
+}
+
+textarea{
+width:90%;
+height:80px;
+}
+
+input{
+width:90%;
+padding:10px;
+margin:5px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="box">
+
+<h2>👑 FriendZone Admin Panel</h2>
+
+<h3>📢 Announcement</h3>
+
+<textarea id="announcement"></textarea><br>
+
+<button onclick="sendAnnouncement()">
+📢 Send Announcement
+</button>
+
+<hr>
+
+<h3>🧹 Chat</h3>
+
+<button onclick="clearChat()">
+🗑️ Clear Global Chat
+</button>
+
+<hr>
+
+<button onclick="window.location.href='chat.html'">
+⬅ Back To Chat
+</button>
+
+</div>
+
+<script>
+
+function sendAnnouncement(){
+
+alert("Announcement feature next step me connect karenge.");
+
+}
+
+function clearChat(){
+
+alert("Clear Chat feature next step me connect karenge.");
+
+}
+
+</script>
+
+</body>
+</html>

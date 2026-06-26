@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>FriendZone Chat</title>
+</head>
+<body>
+
+<h1>💬 FriendZone</h1>
+
+<input id="username" placeholder="Apna naam">
+<br><br>
+
+<ul id="messages"></ul>
+
+<input id="msg" placeholder="Message likho">
+<button onclick="sendMessage()">Send Message</button>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const socket = io();
+
+function sendMessage() {
+    const username = document.getElementById("username").value;
+    const msg = document.getElementById("msg").value;
+
+    let displayName = username;
+
+    if (username === "Owner") {
+        displayName = "👑 Owner";
+    }
+
+    if (username === "SuperAdmin") {
+        displayName = "⭐ Super Admin";
+    }
+
+    if (username === "Admin") {
+        displayName = "🛡️ Admin";
+    }
+
+    socket.emit("chat message", displayName + ": " + msg);
+
+    document.getElementById("msg").value = "";
+}
+
+socket.on("chat message", (msg) => {
+    const li = document.createElement("li");
+    li.textContent = msg;
+    document.getElementById("messages").appendChild(li);
+});
+</script>
+
+</body>
+</html>
