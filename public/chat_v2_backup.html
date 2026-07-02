@@ -1,0 +1,209 @@
+<!DOCTYPE html><html>
+<head>
+<title>FriendZone Chat</title><style>
+body{
+    background:#0f172a;
+    color:white;
+    font-family:Arial;
+    text-align:center;
+    padding:20px;
+}
+
+h1{
+    color:#38bdf8;
+}
+
+#online{
+    color:#22c55e;
+    font-weight:bold;
+}
+
+#messages{
+    list-style:none;
+    background:#1e293b;
+    padding:15px;
+    border-radius:10px;
+    min-height:150px;
+    width:90%;
+    max-width:500px;
+    margin:15px auto;
+    text-align:left;
+}
+
+#messages li{
+    padding:8px;
+    margin:5px 0;
+    background:#334155;
+    border-radius:5px;
+}
+
+input{
+    width:90%;
+    max-width:500px;
+    padding:12px;
+    margin:8px;
+    border:none;
+    border-radius:8px;
+}
+
+button{
+    padding:12px 25px;
+    background:#3b82f6;
+p⁸k    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+</style></head><body><h1>💬 FriendZone Chat</h1><p id="online">🟢 Online Users: 0</p><div style="background:#1e293b;padding:10px;border-radius:10px;margin:10px;"><div style="background:#1e293b;padding:12px;border-radius:10px;margin:10px;border:1px solid #3b82f6;">
+<p id="msgCount">📨 Total Messages: 0</p>
+<h3>📢 Welcome to FriendZone</h3>👑 Owner: Pagal😎😎<br>
+⭐ Super Admin: SuperAdmin<br><br>
+
+✅ Respect everyone<br>
+✅ Enjoy chatting<br>
+❌ No spam<br>
+🚀 Have fun!
+
+</div>
+</div><input id="username" type="hidden">
+
+<div id="usersList" style="background:#1e293b;padding:10px;border-radius:10px;margin:10px;">
+<h3>👥 Members</h3>👑 Pagal😎😎<br>
+⭐ SuperAdmin<br>
+🛡️ Admin
+
+</div>
+<h3>💬 Global Chat</h3>
+<br><ul id="messages"></ul><input id="msg" placeholder="Message likho">
+<br><button onclick="sendMessage()">🚀 Send Message</button>
+<br><br>
+<button id="adminBtn" onclick="window.location.href='admin.html'" style="display:none;">
+👑 Admin Panel
+</button>
+<br><br>
+<button onclick="logout()">🚪 Logout</button>
+<script src="/socket.io/socket.io.js"></script><script>
+const savedUser = localStorage.getItem("username");
+
+window.onload = () => {
+if (savedUser) {
+document.getElementById("username").value = savedUser;
+}
+
+fetch("/messages")
+.then(res => res.json())
+.then(data => {
+data.forEach(msg => {
+const li = document.createElement("li");
+li.textContent = msg;
+document.getElementById("messages").appendChild(li);
+});
+});
+};
+const socket = io();
+const role = localStorage.getItem("role");
+
+if (role === "Owner" || role === "Admin") {
+document.getElementById("adminBtn").style.display = "inline-block";
+}
+if (savedUser) {
+socket.emit("set username", savedUser);
+}
+
+socket.on("online members", (members) => {
+document.getElementById("usersList").innerHTML =
+"<h3>🟢 Online Now</h3>" +
+members.join("<br>");
+});
+socket.on("message count", (count) => {
+document.getElementById("msgCount").textContent =
+"📨 Total Messages: " + count;
+});
+const usernameField = document.getElementById("username");
+
+if (usernameField && usernameField.value) {
+socket.emit("user joined", usernameField.value);
+}
+function logout() {
+localStorage.removeItem("username");
+window.location.href = "/login.html";
+}
+
+function sendMessage() {
+    const username = document.getElementById("username").value;
+    const msg = document.getElementById("msg").value;
+
+    let displayName = username;
+
+    if (username === "Pagal") {
+displayName = "👑 Pagal😎😎";
+}
+
+ if (username === "Admin") {
+    displayName = "🛡️ Admin";
+}   
+
+    if (username === "Gold") {
+        displayName = "🥇 Gold Buddy";
+    }
+
+    if (username === "VIP") {
+        displayName = "💎 VIP";
+    }
+if (username === "SuperAdmin") {
+displayName = "⭐ Super Admin";
+}
+    const time = new Date().toLocaleTimeString([], {
+hour: '2-digit',
+minute: '2-digit'
+});
+
+socket.emit(
+"chat message",
+displayName + " : " + msg + " [" + time + "]"
+);
+
+    document.getElementById("msg").value = "";
+}
+
+
+socket.on("chat message", (msg) => {
+    const li = document.createElement("li");
+
+    if (msg.includes("👑")) {
+        li.style.color = "gold";
+    } else if (msg.includes("⭐")) {
+        li.style.color = "orange";
+    } else if (msg.includes("🛡️")) {
+        li.style.color = "deepskyblue";
+    } else if (msg.includes("💎")) {
+        li.style.color = "violet";
+    } else if (msg.includes("🥇")) {
+        li.style.color = "yellow";
+    }
+
+    li.textContent = msg;
+li.textContent = msg;
+document.getElementById("messages").appendChild(li);
+});   
+ });
+socket.on("announcement", (msg) => {
+
+const li = document.createElement("li");
+
+li.style.background = "#ffd54f";
+li.style.color = "#000";
+li.style.fontWeight = "bold";
+
+li.textContent = "📢 ANNOUNCEMENT: " + msg;
+
+document.getElementById("messages").appendChild(li);
+
+});
+socket.on("online users", (count) => {
+   
+</script></body>
+</html>
+
+

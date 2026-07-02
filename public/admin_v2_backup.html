@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>FriendZone Owner Panel</title>
+
+<style>
+body{
+background:#111;
+color:white;
+font-family:Arial;
+text-align:center;
+margin:0;
+}
+
+.header{
+background:#222;
+padding:15px;
+font-size:28px;
+font-weight:bold;
+}
+
+.stats{
+display:flex;
+justify-content:center;
+gap:20px;
+margin:20px;
+flex-wrap:wrap;
+}
+
+.card{
+background:#1f1f1f;
+padding:20px;
+border-radius:10px;
+width:180px;
+}
+
+textarea,input{
+width:90%;
+padding:10px;
+margin:10px;
+font-size:16px;
+}
+
+button{
+    padding:12px 25px;
+    background:#3b82f6;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.green{background:#00c853;color:white;}
+.red{background:#d50000;color:white;}
+.blue{background:#2962ff;color:white;}
+.orange{background:#ff6d00;color:white;}
+.gray{background:#555;color:white;}
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+👑 FriendZone Owner Panel
+</div>
+
+<div class="stats">
+
+<div class="card">
+<h2 id="users">0</h2>
+Users
+</div>
+
+<div class="card">
+<h2 id="online">0</h2>
+Online
+</div>
+
+<div class="card">
+<h2 id="messages">0</h2>
+Messages
+</div>
+
+</div>
+
+<hr>
+
+<h2>📢 Announcement</h2>
+
+<textarea id="announcement" placeholder="Write announcement..."></textarea>
+
+<br>
+
+<button class="green" onclick="sendAnnouncement()">
+📢 Send
+</button>
+
+<hr>
+
+<h2>⚡ User Control</h2>
+
+<input id="username" placeholder="Username">
+
+<br>
+
+<button class="orange" onclick="muteUser()">
+🔇 Mute
+</button>
+
+<button class="red" onclick="banUser()">
+🚫 Ban
+</button>
+
+<button class="gray" onclick="kickUser()">
+👢 Kick
+</button>
+
+<hr>
+
+<button class="blue" onclick="clearChat()">
+🧹 Clear Chat
+</button>
+
+<br><br>
+
+<button onclick="location.href='chat.html'">
+⬅ Back
+</button>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+
+document.getElementById("users").innerHTML=1;
+document.getElementById("online").innerHTML=1;
+document.getElementById("messages").innerHTML=0;
+
+const socket = io();
+
+function sendAnnouncement(){
+
+let msg = document.getElementById("announcement").value;
+
+if(msg.trim()==""){
+alert("Write announcement first");
+return;
+}
+
+socket.emit("announcement", msg);
+
+document.getElementById("announcement").value="";
+
+alert("✅ Announcement Sent");
+
+}
+
+function muteUser(){
+
+let user=document.getElementById("username").value;
+
+alert(user+" muted.");
+
+}
+
+function banUser(){
+
+let user=document.getElementById("username").value;
+
+alert(user+" banned.");
+
+}
+
+function kickUser(){
+
+let user=document.getElementById("username").value;
+
+alert(user+" kicked.");
+
+}
+
+function clearChat(){
+
+if(confirm("Clear Chat?")){
+
+alert("Chat Cleared");
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

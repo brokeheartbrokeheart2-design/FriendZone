@@ -93,7 +93,9 @@ onlineUsers++;
 io.emit("online users", onlineUsers);
 
 socket.on("chat message", (msg) => {
-totalMessages++;
+socket.on("announcement", (text) => {
+    io.emit("announcement", text);
+});
 
 messages.push(msg);
 
@@ -104,6 +106,14 @@ JSON.stringify(messages, null, 2)
 
 io.emit("chat message", msg);
 io.emit("message count", totalMessages);
+
+});
+socket.on("announcement", (msg) => {
+
+io.emit(
+"chat message",
+"📢📢 OWNER ANNOUNCEMENT 📢📢\n" + msg
+);
 
 });
 socket.on("set username", (name) => {

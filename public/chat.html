@@ -169,28 +169,40 @@ displayName + " : " + msg + " [" + time + "]"
 
 
 socket.on("chat message", (msg) => {
+    const li = document.createElement("li");
+
+    if (msg.includes("👑")) {
+        li.style.color = "gold";
+    } else if (msg.includes("⭐")) {
+        li.style.color = "orange";
+    } else if (msg.includes("🛡️")) {
+        li.style.color = "deepskyblue";
+    } else if (msg.includes("💎")) {
+        li.style.color = "violet";
+    } else if (msg.includes("🥇")) {
+        li.style.color = "yellow";
+    }
+
+    li.textContent = msg;
+li.textContent = msg;
+document.getElementById("messages").appendChild(li);
+});   
+ });
+socket.on("announcement", (msg) => {
+
 const li = document.createElement("li");
 
-if (msg.includes("👑")) {
-    li.style.color = "gold";
-} else if (msg.includes("⭐")) {
-    li.style.color = "orange";
-} else if (msg.includes("🛡️")) {
-    li.style.color = "deepskyblue";
-} else if (msg.includes("💎")) {
-    li.style.color = "violet";
-} else if (msg.includes("🥇")) {
-    li.style.color = "yellow";
-}
+li.style.background = "#ffd54f";
+li.style.color = "#000";
+li.style.fontWeight = "bold";
 
-li.textContent = msg;
+li.textContent = "📢 ANNOUNCEMENT: " + msg;
+
 document.getElementById("messages").appendChild(li);
 
 });
 socket.on("online users", (count) => {
-    document.getElementById("online").textContent =
-        "🟢 Online Users: " + count;
-});
+   
 </script></body>
 </html>
 
