@@ -167,7 +167,13 @@ displayName + " : " + msg + " [" + time + "]"
     document.getElementById("msg").value = "";
 }
 
-
+socket.on("announcement", (msg) => {
+    const li = document.createElement("li");
+    li.style.color = "lime";
+    li.style.fontWeight = "bold";
+    li.textContent = "📢 " + msg;
+    document.getElementById("messages").appendChild(li);
+});
 socket.on("chat message", (msg) => {
     const li = document.createElement("li");
 
